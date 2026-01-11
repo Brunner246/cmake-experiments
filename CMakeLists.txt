@@ -10,6 +10,19 @@ cmake_minimum_required(VERSION 4.2.1)
 project(cmaker VERSION 0.1.0 LANGUAGES C CXX)
 
 # ==============================================================================
+# Custom CMake Modules
+# ==============================================================================
+# Add cmake directory to module path for custom functions
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+
+# Include custom CMake modules
+include(CompilerWarnings)
+include(ProjectVersion)
+include(TargetHelpers)
+include(InstallHelpers)
+include(VcpkgHelpers)
+
+# ==============================================================================
 # Project Configuration
 # ==============================================================================
 

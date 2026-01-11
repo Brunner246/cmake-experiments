@@ -1,0 +1,124 @@
+{
+    "version": 8,
+    "configurePresets": [
+        {
+            "name": "vs2022-amd64",
+            "displayName": "Visual Studio 2022 - x64",
+            "description": "Using Visual Studio 17 2022 generator with x64 architecture",
+            "generator": "Visual Studio 17 2022",
+            "toolset": "host=x64",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
+                "CMAKE_C_COMPILER": "cl.exe",
+                "CMAKE_CXX_COMPILER": "cl.exe",
+                "CMAKE_CXX_STANDARD": "20",
+                "BUILD_SHARED_LIBS": "ON",
+                "BUILD_TESTS": "ON"
+            }
+        },
+        {
+            "name": "vs2022-amd64-vcpkg",
+            "displayName": "Visual Studio 2022 - x64 with vcpkg",
+            "description": "Using vcpkg package manager with custom triplet",
+            "inherits": "vs2022-amd64",
+            "condition": {
+                "type": "notEquals",
+                "lhs": "$env{VCPKG_ROOT}",
+                "rhs": ""
+            },
+            "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+            "cacheVariables": {
+                "VCPKG_TARGET_TRIPLET": "x64-windows-dynamic",
+                "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/triplets"
+            }
+        },
+        {
+            "name": "vs2022-amd64-static",
+            "displayName": "Visual Studio 2022 - x64 (Static Libraries)",
+            "description": "Build with static libraries instead of shared/DLL",
+            "inherits": "vs2022-amd64",
+            "cacheVariables": {
+                "BUILD_SHARED_LIBS": "OFF"
+            }
+        },
+        {
+            "name": "vs2022-amd64-static-vcpkg",
+            "displayName": "Visual Studio 2022 - x64 Static with vcpkg",
+            "description": "Static build with vcpkg dependencies",
+            "inherits": "vs2022-amd64-vcpkg",
+            "condition": {
+                "type": "notEquals",
+                "lhs": "$env{VCPKG_ROOT}",
+                "rhs": ""
+            },
+            "cacheVariables": {
+                "BUILD_SHARED_LIBS": "OFF",
+                "VCPKG_TARGET_TRIPLET": "x64-windows-static"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "vs2022-amd64-debug",
+            "displayName": "Debug",
+            "description": "Debug build with full debugging information",
+            "configurePreset": "vs2022-amd64",
+            "configuration": "Debug"
+        },
+        {
+            "name": "vs2022-amd64-release",
+            "displayName": "Release",
+            "description": "Fully optimized release build",
+            "configurePreset": "vs2022-amd64",
+            "configuration": "Release"
+        },
+        {
+            "name": "vs2022-amd64-relwithdebinfo",
+            "displayName": "RelWithDebInfo",
+            "description": "Release build with debug information for profiling",
+            "configurePreset": "vs2022-amd64",
+            "configuration": "RelWithDebInfo"
+        },
+        {
+            "name": "vs2022-amd64-minsizerel",
+            "displayName": "MinSizeRel",
+            "description": "Release build optimized for minimum size",
+            "configurePreset": "vs2022-amd64",
+            "configuration": "MinSizeRel"
+        },
+        {
+            "name": "vs2022-vcpkg-debug",
+            "displayName": "Debug (vcpkg)",
+            "description": "Debug build with vcpkg dependencies",
+            "configurePreset": "vs2022-amd64-vcpkg",
+            "configuration": "Debug"
+        },
+        {
+            "name": "vs2022-vcpkg-release",
+            "displayName": "Release (vcpkg)",
+            "description": "Release build with vcpkg dependencies",
+            "configurePreset": "vs2022-amd64-vcpkg",
+            "configuration": "Release"
+        },
+        {
+            "name": "vs2022-static-release",
+            "displayName": "Release (Static)",
+            "description": "Static release build",
+            "configurePreset": "vs2022-amd64-static",
+            "configuration": "Release"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "vs2022-amd64-test",
+            "displayName": "Test All Configurations",
+            "description": "Run all tests",
+            "configurePreset": "vs2022-amd64",
+            "output": {
+                "outputOnFailure": true
+            }
+        }
+    ]
+}

@@ -4,3 +4,16 @@
 /main.pdb
 /out
 /vc140.pdb
+/*.pdb
+
+/cmake-build-*/
+
+# vcpkg
+/vcpkg_installed/
+/.vs/
+/buildtrees/
+/downloads/
+/packages/
+
+# Example files
+# CMakePresets-vcpkg-example.json
