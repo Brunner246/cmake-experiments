@@ -1,0 +1,66 @@
+name: CMake Build and Test
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  workflow_dispatch:
+
+env:
+  CMAKE_VERSION: '4.2.1'
+  BUILD_TYPE: Release
+
+jobs:
+  build-windows:
+    name: Build on Windows
+    runs-on: windows-latest
+    
+    strategy:
+      matrix:
+        config: [Debug, Release]
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup CMake
+      uses: lukka/get-cmake@latest
+      with:
+        cmakeVersion: ${{ env.CMAKE_VERSION }}
+        
+    - name: Setup MSVC
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+        
+    - name: Configure CMake
+      run: |
+        cmake --preset vs2022-amd64
+        
+    - name: Build - ${{ matrix.config }}
+      run: |
+        cmake --build out/build/vs2022-amd64 --config ${{ matrix.config }} --parallel
+        
+    - name: Run Tests - ${{ matrix.config }}
+      run: |
+        cd out/build/vs2022-amd64
+        ctest -C ${{ matrix.config }} --output-on-failure --verbose
+        
+    - name: Upload Build Artifacts - ${{ matrix.config }}
+      if: matrix.config == 'Release'
+      uses: actions/upload-artifact@v4
+      with:
+        name: windows-release-binaries
+        path: |
+          out/build/vs2022-amd64/bin/Release/*.exe
+          out/build/vs2022-amd64/bin/Release/*.dll
+        retention-days: 7
+        
+    - name: Upload Test Results - ${{ matrix.config }}
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results-${{ matrix.config }}
+        path: out/build/vs2022-amd64/Testing/
+        retention-days: 7
