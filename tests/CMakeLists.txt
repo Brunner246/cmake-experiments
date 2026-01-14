@@ -29,7 +29,7 @@ target_sources(mylib_tests
 set_target_properties(mylib_tests PROPERTIES
     OUTPUT_NAME "mylib_tests"
     FOLDER "Tests"  # Organizes in IDE project folders
-    CXX_STANDARD 20
+    # CXX_STANDARD 20
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS OFF
 )

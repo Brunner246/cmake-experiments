@@ -52,11 +52,11 @@ set_target_properties(mylib PROPERTIES
     SOVERSION 0
     OUTPUT_NAME "mylib"
     # Position Independent Code required for shared libraries
-    POSITION_INDEPENDENT_CODE ON
-    # Use C++20 standard
-    CXX_STANDARD 20
-    CXX_STANDARD_REQUIRED ON
-    CXX_EXTENSIONS OFF
+#    POSITION_INDEPENDENT_CODE ON
+#    # Use C++20 standard
+#    CXX_STANDARD 20
+#    CXX_STANDARD_REQUIRED ON
+#    CXX_EXTENSIONS OFF
 )
 
 # Add compile definitions
@@ -113,9 +113,9 @@ target_include_directories(mylib
 )
 
 # Set C++ standard for this target
-target_compile_features(mylib
-    PUBLIC cxx_std_20
-)
+#target_compile_features(mylib
+#    PUBLIC cxx_std_20
+#)
 
 # ==============================================================================
 # Compiler Options and Warnings

@@ -68,7 +68,7 @@ if(MSVC)
         PRIVATE
             /W4
             /WX-
-            /std:c++latest
+            # /std:c++latest
     )
 else()
     target_compile_options(cmaker

@@ -90,10 +90,8 @@ export class Processor {
   int value = 10;
 
 public:
-  auto get_value_copy_lambda() {
-    // Copies the current object into the lambda
-    return [*this]() { return value; };
-  }
+  // Using std::function to allow implementation in .cc file while hiding lambda type
+  [[nodiscard]] std::function<int()> get_value_copy_lambda() const;
 };
 
 LAMBDAMODULE_API int test_star_this() {
@@ -111,7 +109,7 @@ export namespace cpp20 {
 // Template Lambdas
 // Useful for accessing type information or constraining types
 inline auto template_lambda() {
-  return []<typename T>(std::vector<T> &vec)  {
+  return []<typename T>(std::vector<T> &vec) {
     // We know T here
     T val = {};
     vec.push_back(val);
@@ -196,19 +194,7 @@ inline int recursive_lambda_cpp23(int n) {
   // Let's try to add the actual syntax if supported.
 }
 
-/*
-// CAUSING INTERNAL COMPILER ERROR IN MSVC MODULES
-// inline int deducing_this_syntax_example(int n) {
-//   // This is the actual C++23 feature
-//   // If compiler supports it
-//   auto fib = [](this auto &&self, int i) -> int {
-//     if (i <= 1)
-//       return i;
-//     return self(i - 1) + self(i - 2);
-//   };
-//   return fib(n);
-// }
-*/
+export LAMBDAMODULE_API int deducing_this_syntax_example(int n);
 
 //         inline int deducing_this_syntax_example(int n) {
 //             // This is the actual C++23 feature

@@ -52,7 +52,7 @@ target_sources(greetmodule
 
 # Module libraries require C++20 minimum
 # This is enforced for any target that links to this library
-target_compile_features(greetmodule PUBLIC cxx_std_20)
+# target_compile_features(greetmodule PUBLIC cxx_std_20)
 
 # Generate export header for cross-platform symbol visibility
 include(GenerateExportHeader)
@@ -70,13 +70,13 @@ target_include_directories(greetmodule
 )
 
 # MSVC-specific: Enable C++20 modules explicitly
-if(MSVC)
-    target_compile_options(greetmodule
-        PUBLIC
-            /experimental:module  # Enable module support
-            /std:c++20           # C++20 standard
-    )
-endif()
+#if(MSVC)
+#    target_compile_options(greetmodule
+#        PUBLIC
+#            /experimental:module  # Enable module support
+#            /std:c++20           # C++20 standard
+#    )
+#endif()
 
 # ==============================================================================
 # Installation Rules for Module Libraries

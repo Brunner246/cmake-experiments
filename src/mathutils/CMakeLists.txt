@@ -57,10 +57,10 @@ target_include_directories(mathutils
 # INTERFACE: Consumers must use at least C++20
 # This ensures that C++20 features (like constexpr, concepts) work correctly
 # ==============================================================================
-target_compile_features(mathutils
-    INTERFACE
-        cxx_std_20
-)
+#target_compile_features(mathutils
+#    INTERFACE
+#        cxx_std_20
+#)
 
 # ==============================================================================
 # Installation Rules
