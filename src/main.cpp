@@ -2,10 +2,13 @@
 #include "mylib/mylib.h"
 #include "mathutils/mathutils.h"
 
+#include <vector>
+
 // C++20 Module Imports - no more #include for modules!
 import greetings;      // Header-only module
 import math;           // Module with separate implementation
 import utils;          // Partitioned module (imports both string and numeric)
+import lambdamodule.historical;   // C++11 to C++23 Lambda examples
 
 int main(int argc, char** argv) {
     std::cout << "Hello, from cmaker!\n";
@@ -79,7 +82,24 @@ int main(int argc, char** argv) {
     std::cout << "Min(15, 7) = " << utils::numeric::min(a, b) << "\n";
     std::cout << "Max(15, 7) = " << utils::numeric::max(a, b) << "\n\n";
     
-    std::cout << mylib::greet(name) << "\n";
+    std::cout << mylib::greet(name) << "\n\n";
+
+    // Demonstrate lambdamodule
+    std::cout << "=== lambdamodule (C++11 to C++23) ===" << "\n";
+    std::cout << "C++11 Basic capture (5+3): " << lambdamodule::cpp11::basic_capture(5, 3) << "\n";
+    std::cout << "C++11 Mutable lambda(10): " << lambdamodule::cpp11::mutable_lambda(10) << "\n";
+    
+    std::cout << "C++14 Generic lambda (int): " << lambdamodule::cpp14::get_generic_add()(10, 20) << "\n";
+    std::cout << "C++14 Generic lambda (string): " << lambdamodule::cpp14::get_generic_add()(std::string("Hello "), std::string("World")) << "\n";
+    std::cout << "C++14 Init capture: " << lambdamodule::cpp14::init_capture_example() << "\n";
+
+    std::cout << "C++17 Constexpr lambda: " << lambdamodule::cpp17::constexpr_lambda_example() << "\n";
+    std::cout << "C++17 *this capture: " << lambdamodule::cpp17::test_star_this() << "\n";
+
+    std::vector<int> vec_temp;
+    std::cout << "C++20 Template lambda size: " << lambdamodule::cpp20::template_lambda()(vec_temp) << "\n";
+
+    std::cout << "C++23 Static lambda: " << lambdamodule::cpp23::static_lambda()() << "\n"; 
     
     return 0;
 }

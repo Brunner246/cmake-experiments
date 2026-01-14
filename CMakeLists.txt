@@ -4,7 +4,7 @@
 #   - Improved module dependency scanning
 #   - Enhanced import std support
 # 3.28+ introduced experimental C++20 module support
-cmake_minimum_required(VERSION 4.2.1)
+cmake_minimum_required(VERSION 4.1.2)
 
 # Project declaration with version and languages
 project(cmaker VERSION 0.1.0 LANGUAGES C CXX)
@@ -27,7 +27,7 @@ include(VcpkgHelpers)
 # ==============================================================================
 
 # Set C++ standard
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 

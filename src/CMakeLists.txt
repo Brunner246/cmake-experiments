@@ -18,6 +18,9 @@ add_subdirectory(mathutils)
 # Add the C++20 module library
 add_subdirectory(greetmodule)
 
+# Add the C++20/23 Lambda module library
+add_subdirectory(lambdamodule)
+
 # ==============================================================================
 # Main Executable: cmaker
 # ==============================================================================
@@ -32,12 +35,14 @@ target_sources(cmaker
         main.cpp
 )
 
+#target_compile_features(cmaker PRIVATE cxx_std_23)
+
 # Set target properties
 set_target_properties(cmaker PROPERTIES
     OUTPUT_NAME "cmaker"
     DEBUG_POSTFIX "_d"
     # C++ standard (inherited from mylib, but explicit for clarity)
-    CXX_STANDARD 20
+#    CXX_STANDARD 23
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS OFF
 )
@@ -49,6 +54,7 @@ target_link_libraries(cmaker
         mylib::mylib
         mathutils::mathutils
         greetmodule::greetmodule
+        lambdamodule::lambdamodule
 )
 
 # Include directories (if needed beyond what mylib provides)
@@ -62,6 +68,7 @@ if(MSVC)
         PRIVATE
             /W4
             /WX-
+            /std:c++latest
     )
 else()
     target_compile_options(cmaker
