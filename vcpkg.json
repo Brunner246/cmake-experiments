@@ -1,19 +1,22 @@
 {
-  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
-  "name": "cmaker",
-  "version": "0.1.0",
-  "description": "CMake experiments project demonstrating modern CMake practices with C++20 modules",
-  "homepage": "https://github.com/yourusername/cmake-experiments",
-  "license": "MIT",
-  "dependencies": [
-  ],
-  "builtin-baseline": "latest",
-  "features": {
-    "testing": {
-      "description": "Enable testing support",
-      "dependencies": [
-      ]
+  "name" : "cmaker",
+  "version" : "0.1.0",
+  "description" : "CMake experiments project demonstrating modern CMake practices with C++20 modules",
+  "homepage" : "https://github.com/yourusername/cmake-experiments",
+  "license" : "MIT",
+  "dependencies" : [ {
+    "name" : "cppcoro",
+    "version>=" : "2022-10-25"
+  }, {
+    "name" : "cli11",
+    "version>=" : "2.6.1"
+  } ],
+  "builtin-baseline" : "389d14fa0e0692f36967e9eb5499e909317644d5",
+  "features" : {
+    "testing" : {
+      "description" : "Enable testing support",
+      "dependencies" : [ ]
     }
   },
-  "overrides": []
+  "overrides" : [ ]
 }

@@ -8,6 +8,7 @@
             "generator": "Visual Studio 17 2022",
             "toolset": "host=x64",
             "architecture": "x64",
+            "toolchainFile": "C:\\Users\\MichaelBrunner\\.vcpkg-clion\\vcpkg-dispatcher/scripts/buildsystems/vcpkg.cmake",
             "binaryDir": "${sourceDir}/out/build/${presetName}",
             "cacheVariables": {
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",

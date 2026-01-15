@@ -185,13 +185,6 @@ inline int recursive_lambda_cpp23(int n) {
     return self(self, i - 1) + self(self, i - 2);
   };
   return fib(fib, n);
-
-  // Note: True "deducing this" syntax 'this auto&& self' support varies
-  // by compiler version in current VS2022 previews.
-  // The above pass-self-as-param example works in C++14 generic lambdas,
-  // but the C++23 feature allows:
-  // auto fib = [](this auto&& self, int i) { ... }
-  // Let's try to add the actual syntax if supported.
 }
 
 export LAMBDAMODULE_API int deducing_this_syntax_example(int n);

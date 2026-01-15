@@ -21,6 +21,9 @@ add_subdirectory(greetmodule)
 # Add the C++20/23 Lambda module library
 add_subdirectory(lambdamodule)
 
+# find_package(CLI11 CONFIG REQUIRED)
+find_package(cppcoro CONFIG REQUIRED)
+
 # ==============================================================================
 # Main Executable: cmaker
 # ==============================================================================
@@ -55,6 +58,8 @@ target_link_libraries(cmaker
         mathutils::mathutils
         greetmodule::greetmodule
         lambdamodule::lambdamodule
+        # CLI11::CLI11
+        cppcoro
 )
 
 # Include directories (if needed beyond what mylib provides)
